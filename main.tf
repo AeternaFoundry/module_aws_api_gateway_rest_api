@@ -26,5 +26,14 @@ resource "aws_api_gateway_rest_api" "api_gateway_rest_apis" {
       vpc_endpoint_ids = endpoint_configuration.value.vpc_endpoint_ids
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

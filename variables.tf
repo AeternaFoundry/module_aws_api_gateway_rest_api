@@ -23,6 +23,10 @@ Optional:
         - ip_address_type (optional)
         - types (required)
         - vpc_endpoint_ids (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -46,6 +50,11 @@ EOT
       ip_address_type  = optional(string)
       types            = list(string)
       vpc_endpoint_ids = optional(set(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
